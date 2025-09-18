@@ -5,8 +5,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/jung-kurt/gofpdf"
 	"report-service/internal/client"
+
+	"github.com/jung-kurt/gofpdf"
 )
 
 // Generator handles PDF generation

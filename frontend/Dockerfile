@@ -20,6 +20,7 @@ WORKDIR /app/blockchain
 COPY blockchain/package.json ./package.json
 RUN npm install
 RUN npx hardhat compile
+RUN ls -R /app/blockchain
 
 # Return to frontend directory for build
 WORKDIR /app/frontend
