@@ -5,7 +5,15 @@ const authController = require("./auth-controller");
 const { validateRequest } = require("../../utils");
 const { LoginSchema } = require("./auth-schema");
 
-router.post("/login", validateRequest(LoginSchema), authController.handleLogin);
+// Login route doesn't need CSRF protection
+router.post("/login", 
+  (req, res, next) => {
+    res.header('Access-Control-Allow-Origin', req.headers.origin);
+    next();
+  },
+  validateRequest(LoginSchema), 
+  authController.handleLogin
+);
 router.get("/refresh", authController.handleTokenRefresh);
 router.post("/logout", authenticateToken, csrfProtection, authController.handleLogout);
 router.get("/verify-email/:token", handleEmailVerificationToken, authController.handleAccountEmailVerify);

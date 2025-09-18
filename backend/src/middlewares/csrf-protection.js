@@ -2,6 +2,16 @@ const { env } = require("../config");
 const { ApiError, verifyToken, generateCsrfHmacHash } = require("../utils");
 
 const csrfProtection = (req, res, next) => {
+  // Skip CSRF check for OPTIONS requests
+  if (req.method === 'OPTIONS') {
+    return next();
+  }
+
+  // Skip CSRF check for login and refresh token routes
+  if (req.path === '/auth/login' || req.path === '/auth/refresh') {
+    return next();
+  }
+
   const csrfToken = req.headers["x-csrf-token"];
   const accessToken = req.cookies.accessToken;
 
