@@ -3,13 +3,25 @@ const { login, logout, getNewAccessAndCsrfToken, processAccountEmailVerify, proc
 const { setAccessTokenCookie, setCsrfTokenCookie, setAllCookies, clearAllCookies } = require("../../cookie");
 
 const handleLogin = asyncHandler(async (req, res) => {
-    const { username, password } = req.body;
-    const { accessToken, refreshToken, csrfToken, accountBasic } = await login(username, password);
+    try {
+        const { username, password } = req.body;
+        const { accessToken, refreshToken, csrfToken, accountBasic } = await login(username, password);
 
-    clearAllCookies(res);
-    setAllCookies(res, accessToken, refreshToken, csrfToken);
+        clearAllCookies(res);
+        setAllCookies(res, accessToken, refreshToken, csrfToken);
 
-    res.json(accountBasic);
+        res.json(accountBasic);
+    } catch (error) {
+        console.error('Login error details:', {
+            message: error.message,
+            stack: error.stack,
+            statusCode: error.statusCode
+        });
+        res.status(error.statusCode || 500).json({ 
+            message: error.message || 'An error occurred during login',
+            status: error.statusCode || 500
+        });
+    }
 });
 
 const handleLogout = asyncHandler(async (req, res) => {

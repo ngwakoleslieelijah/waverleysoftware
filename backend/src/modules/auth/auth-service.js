@@ -93,6 +93,12 @@ const login = async (username, passwordFromUser) => {
     return { accessToken, refreshToken, csrfToken, accountBasic };
   } catch (error) {
     await client.query("ROLLBACK");
+    console.error('Auth service login error:', {
+      message: error.message,
+      stack: error.stack,
+      name: error.name,
+      code: error.code // For PostgreSQL errors
+    });
     throw error;
   } finally {
     client.release();

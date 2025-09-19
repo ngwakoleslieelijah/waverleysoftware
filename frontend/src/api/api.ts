@@ -12,6 +12,9 @@ import { resetUser } from '@/domains/auth/slice';
 const baseQuery = fetchBaseQuery({
   baseUrl: `${import.meta.env.VITE_API_URL}/api/v1`,
   prepareHeaders: (headers) => {
+    headers.set('Content-Type', 'application/json');
+    headers.set('Accept', 'application/json');
+    
     const csrfToken = Cookies.get('csrfToken');
     if (csrfToken) {
       headers.set('x-csrf-token', csrfToken);
@@ -19,7 +22,8 @@ const baseQuery = fetchBaseQuery({
 
     return headers;
   },
-  credentials: 'include'
+  credentials: 'include',
+  mode: 'cors'
 });
 
 const baseQueryWithReauth: BaseQueryFn<string | FetchArgs, unknown, FetchBaseQueryError> = async (
